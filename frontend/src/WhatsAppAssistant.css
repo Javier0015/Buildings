@@ -1,0 +1,11 @@
+﻿.wa-workspace { overflow: hidden; }
+.wa-workspace-nav { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 10px 16px 0; border-bottom: 1px solid var(--line); }
+.wa-workspace-nav .ui-button { border-radius: 8px 8px 0 0; border-bottom: 3px solid transparent; color: var(--muted); }
+.wa-workspace-nav .ui-button[aria-pressed=true] { color: var(--accent); background: var(--accent-soft); border-bottom-color: var(--accent); }
+.wa-workspace-content { display: grid; gap: var(--space-3); min-width: 0; }
+.wa-workspace-content:not([data-view=bandeja]), .wa-workspace-content > .ui-notice { padding: clamp(12px, 2vw, 24px); }
+.wa-workspace-content > .ui-button { justify-self: start; }
+.wa-automation { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3); align-items: start; max-width: 36rem; }
+.wa-automation h2 { margin: 0 0 6px; font-size: 1.12rem; }
+.wa-automation p { margin: 0; color: var(--muted); }
+.wa-automation .ui-button { justify-self: start; }

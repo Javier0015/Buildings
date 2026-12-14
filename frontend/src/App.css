@@ -1,0 +1,50 @@
+.login {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 28px 20px;
+  font-family: system-ui, sans-serif;
+  color: #112849;
+  background:
+    linear-gradient(#234f8610 1px, transparent 1px) center / 44px 44px,
+    linear-gradient(90deg, #234f8610 1px, transparent 1px) center / 44px 44px,
+    radial-gradient(ellipse at 50% 38%, #fff, #edf5ff 52%, #d4e5fc);
+}
+
+.login-orbit { position: absolute; z-index: -1; width: clamp(260px, 36vw, 540px); aspect-ratio: 1; border: 1px solid #6196df50; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, #6ba4fd38, transparent 70%); animation: login-drift 12s ease-in-out infinite alternate; }
+.login-orbit::before, .login-orbit::after { content: ''; grid-area: 1 / 1; width: 75%; aspect-ratio: 1; border-radius: 50%; border: 1px solid #6196df50; }
+.login-orbit::after { width: 48%; }
+.login-orbit--left { top: 3%; left: -14%; }
+.login-orbit--right { bottom: -13%; right: -12%; animation-delay: -5s; }
+@keyframes login-drift { to { transform: translate(18px, 24px); } }
+@media (prefers-reduced-motion: reduce) { .login-orbit { animation: none; } }
+
+.login-panel { position: relative; width: min(100%, 470px); padding: clamp(26px, 6vw, 38px); background: radial-gradient(ellipse at top right, #dbeaff85, transparent 45%), #ffffffe6; border: 1px solid #fff; border-radius: clamp(30px, 8vw, 42px); box-shadow: 0 32px 85px #153d7426, 0 0 58px #3682dd1f; backdrop-filter: blur(24px); }
+.login-panel::before { content: ''; position: absolute; top: 0; left: 50%; translate: -50%; width: 112px; height: 4px; border-radius: 0 0 4px 4px; background: #2875e3; }
+.login-brand { display: grid; justify-items: center; gap: 6px; color: #153763; font-size: 1.05rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+.login-mark { width: 108px; height: 108px; display: grid; place-items: center; border-radius: 28px; background: radial-gradient(circle, #dbeaff, #edf5ff 68%, transparent 73%); }
+.login-shield { position: relative; isolation: isolate; width: 56px; height: 64px; display: flex; align-items: flex-end; justify-content: center; gap: 2px; padding-bottom: 8px; background: #16437a; clip-path: polygon(50% 0, 100% 16%, 100% 62%, 88% 80%, 50% 100%, 12% 80%, 0 62%, 0 16%); scale: 1.28; }
+.login-shield::before { content: ''; position: absolute; inset: 3px; z-index: -1; background: #f5faff; clip-path: inherit; }
+.login-tower { width: 11px; background: linear-gradient(90deg, #3279c6 35%, #16437a 35%); clip-path: polygon(0 21%, 65% 0, 100% 17%, 100% 100%, 0 100%); }
+.login-tower--left { height: 26px; }
+.login-tower--center { height: 42px; width: 14px; }
+.login-tower--right { height: 32px; }
+.login-panel h1 { margin: 16px 0 28px; font-size: clamp(1.8rem, 5vw, 2.3rem); line-height: 1.15; text-align: center; }
+.login-form label { display: block; margin-bottom: 6px; font-weight: 650; }
+.login-form input { width: 100%; min-height: 52px; padding: 12px 15px; color: inherit; background: #f6faff; border: 1px solid #9cadc4; border-radius: 18px; }
+#login-user { margin-bottom: 16px; }
+.login-password { position: relative; }
+.login-password input { padding-right: 86px; }
+.login-password button { position: absolute; top: 6px; right: 6px; bottom: 6px; background: #eaf3ff; color: #194781; border: 0; border-radius: 13px; padding: 0 9px; font-size: .875rem; }
+.login-submit { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 53px; margin-top: 24px; padding: 12px; color: #fff; background: linear-gradient(110deg, #2168c7, #174482); border: 0; border-radius: 18px; box-shadow: 0 9px 18px #1d5ba630; font-weight: 700; }
+.login-submit:hover:not(:disabled) { background: linear-gradient(110deg, #1956aa, #10366c); }
+.login-submit:disabled { opacity: .75; }
+.login-submit span { font-size: 1.25rem; line-height: 1; }
+.session-gate { min-height: 100dvh; display: grid; place-items: center; padding: var(--space-6); background: var(--canvas); }
+.session-gate-content { display: grid; justify-items: center; gap: var(--space-5); text-align: center; width: min(100%, 360px); }
+.session-gate-status { display: grid; gap: var(--space-2); min-width: 160px; color: var(--muted); font-size: .85rem; }
+.session-gate-status .ui-skeleton { min-height: 4px; background: #b6cbea; }
+.session-gate-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }

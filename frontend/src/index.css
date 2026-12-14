@@ -1,0 +1,54 @@
+@import '@fontsource-variable/manrope';
+
+:root {
+  --font: 'Manrope Variable', system-ui, sans-serif;
+  --navy: #102542;
+  --navy-deep: #0c1d35;
+  --accent: #245cc6;
+  --accent-hover: #194aab;
+  --accent-soft: #eaf1ff;
+  --text: #172943;
+  --muted: #51637a;
+  --surface: #fff;
+  --canvas: #f3f6fa;
+  --line: #dce4ee;
+  --line-strong: #b8c7d9;
+  --success: #126448;
+  --success-soft: #e5f5ee;
+  --warning: #88500d;
+  --warning-soft: #fff3df;
+  --danger: #a0273a;
+  --danger-soft: #fff0f2;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --shadow-sm: 0 2px 4px #1127480a;
+  --shadow-md: 0 12px 32px #10254217;
+  --duration: 180ms;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--canvas);
+  font-synthesis: none;
+  line-height: 1.5;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+[hidden] { display: none !important; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration: 0ms; }
+}

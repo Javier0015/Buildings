@@ -1,0 +1,48 @@
+﻿.wa-inbox, .wa-thread, .wa-compose { display: grid; gap: 1rem; min-width: 0; }
+.wa-inbox > .ui-notice { margin: 12px 16px 0; }
+.wa-inbox-grid { display: grid; grid-template-columns: minmax(265px, 340px) minmax(0, 1fr); min-height: min(34rem, 65vh); }
+.wa-contacts { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; border-inline-end: 1px solid var(--line); }
+.wa-contact-tools { display: grid; gap: .8rem; padding: 1rem; border-bottom: 1px solid var(--line); }
+.wa-section-heading { display: flex; align-items: center; gap: .55rem; color: var(--accent); }
+.wa-section-heading h2 { margin: 0; color: var(--text); font-size: 1rem; }
+.wa-contact-tools .ui-filters, .wa-contact-tools .ui-search { width: 100%; min-width: 0; }
+.wa-contact-list { display: grid; align-content: start; gap: 2px; max-height: 58vh; overflow: auto; padding: 6px; }
+.wa-contact-list > button { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .65rem; align-items: start; text-align: left; font: inherit; border: 1px solid transparent; border-radius: 9px; background: var(--surface); color: inherit; padding: .7rem; cursor: pointer; }
+.wa-contact-list > button:hover { background: var(--canvas); }
+.wa-contact-list > button[aria-pressed=true] { background: var(--accent-soft); border-color: var(--line); }
+.wa-contact-avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; overflow: hidden; background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.wa-contact-avatar > * { grid-area: 1 / 1; }
+.wa-contact-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.wa-contact-summary { display: grid; gap: .25rem; min-width: 0; }
+.wa-contact-name, .wa-contact-meta { display: flex; align-items: center; gap: .4rem; }
+.wa-contact-name { justify-content: space-between; }
+.wa-contact-name strong, .wa-contact-excerpt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wa-contact-excerpt { margin: 0; }
+.wa-contact-meta { flex-wrap: wrap; font-size: .72rem; color: var(--muted); }
+.wa-contact-phone { color: var(--muted); font-size: .76rem; overflow-wrap: anywhere; }
+.wa-unread { background: var(--accent); color: white; border-radius: 999px; padding: 1px 7px; font-size: .72rem; }
+.wa-chat-pane { display: grid; min-width: 0; }
+.wa-chat-empty { display: grid; place-items: center; padding: 2rem; text-align: center; background: var(--canvas); }
+.wa-chat-pane > .ui-skeleton { margin: 1rem; }
+.wa-chat-pane .wa-mobile-back { display: none; }
+.wa-thread { align-content: start; padding: clamp(12px, 2vw, 20px); }
+.wa-thread small { font-size: .76rem; color: var(--muted); }
+.wa-thread h2 { margin: 0 0 .5rem; }
+.wa-thread details { border-block: 1px solid var(--line); padding: .65rem 0; }
+.wa-thread details summary { cursor: pointer; font-weight: 600; }
+.wa-thread dt { font-weight: 600; }
+.wa-thread dd { margin: 0 0 .5rem; }
+.wa-thread-messages { display: grid; gap: .5rem; max-height: 52vh; overflow: auto; border-radius: var(--radius); background: var(--canvas); padding: .8rem; }
+.wa-thread-messages article { justify-self: end; max-width: 85%; border-radius: 10px; background: var(--accent-soft); padding: .6rem .8rem; overflow-wrap: anywhere; }
+.wa-thread-messages article[data-origin=cliente] { justify-self: start; background: var(--surface); border: 1px solid var(--line); }
+.wa-thread-messages article div { white-space: pre-wrap; }
+.wa-thread-messages article img { display: block; max-inline-size: min(100%, 240px); max-block-size: 200px; object-fit: contain; border-radius: 7px; margin-top: .35rem; }
+.wa-compose { justify-items: start; }
+.wa-compose label { width: 100%; }
+@media (max-width: 800px) {
+  .wa-inbox-grid { grid-template-columns: minmax(0, 1fr); min-height: auto; }
+  .wa-contacts { border-inline-end: 0; }
+  .wa-inbox-grid[data-chat-open=false] .wa-chat-pane,
+  .wa-inbox-grid[data-chat-open=true] .wa-contacts { display: none; }
+  .wa-chat-pane .wa-mobile-back { display: inline-flex; justify-self: start; margin: 8px 8px 0; }
+}

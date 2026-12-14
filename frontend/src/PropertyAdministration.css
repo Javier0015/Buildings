@@ -1,0 +1,31 @@
+.admin-panel { padding: clamp(12px, 2.2vw, 23px); }
+.admin-panel > .ui-button, .admin-room-body > .ui-button { margin-top: var(--space-3); }
+.admin-row-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+.admin-panel .ui-filters { margin-top: 0; }
+.admin-panel .ui-table { min-width: 660px; }
+.admin-panel .ui-table th, .admin-panel .ui-table td { text-align: center; vertical-align: middle; }
+.admin-address { display: block; color: var(--muted); font-size: .78rem; }
+.admin-row-actions .ui-button { min-height: 34px; padding: 4px 8px; }
+.admin-loading { min-height: 240px; }
+.admin-modal { width: min(calc(100% - 24px), 840px); padding: 0; }
+.admin-modal[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+body:has(.admin-modal[open]) { overflow: hidden; }
+.admin-modal-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-5); border-bottom: 1px solid var(--line); }
+.admin-edit { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.admin-edit-fields, .admin-room-body { display: grid; gap: var(--space-4); overflow: auto; overscroll-behavior: contain; padding: var(--space-4) var(--space-5); }
+.admin-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); gap: var(--space-3); }
+.admin-document { min-width: 0; }
+.admin-document-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.admin-modal-footer { padding: var(--space-3) var(--space-5); border-top: 1px solid var(--line); }
+.admin-modal-footer .ui-actions, .admin-muted { margin: 0; }
+.admin-modal-footer .ui-notice { margin-bottom: var(--space-2); }
+.admin-floor h3 { font-size: .9rem; margin: 0 0 var(--space-2); }
+.admin-room-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: var(--space-2); }
+.admin-room-card { display: grid; padding: 4px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.admin-room { display: grid; justify-items: center; gap: 4px; padding: 9px; color: var(--text); background: var(--surface); border: 0; border-radius: var(--radius-sm); }
+.admin-room:hover { background: var(--canvas); border-color: var(--accent); }
+.admin-documents-body { padding: var(--space-4) var(--space-5); overflow-y: auto; }
+.admin-documents-list { list-style: none; margin: 0; padding: 0; }
+.admin-documents-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-3) 0; }
+.admin-documents-list li + li { border-top: 1px solid var(--line); }
+.admin-replacement-form { margin-top: var(--space-4); }

@@ -1,0 +1,80 @@
+
+.public-visit { min-height:100dvh; background:var(--canvas); color:var(--text); }
+.public-visit-brand { padding:1rem max(1rem,calc((100% - 70rem) / 2)); background:var(--surface); border-bottom:1px solid var(--line); }
+.public-visit-brand .ui-brand { color:var(--text); }
+.public-visit-shell { width:min(70rem,100% - 2rem); margin:0 auto; padding:clamp(1.25rem,4vw,3rem) 0; }
+.public-visit-heading h1 { margin:0; font-size:clamp(1.8rem,4vw,2.9rem); letter-spacing:-.045em; }
+.public-visit-heading p { margin:.4rem 0 1.5rem; color:var(--muted); }
+.public-visit-columns { display:grid; gap:1rem; }
+.public-visit-property { overflow:hidden; align-self:start; }
+.public-visit-property > img { display:block; width:100%; aspect-ratio:2/1; object-fit:cover; }
+.public-visit-property > div:not(.public-visit-property-icon), .public-visit-booking,.public-visit-result { padding:clamp(1rem,2.4vw,1.65rem); }
+.public-visit-property h2 { margin:.65rem 0 .25rem; }
+.public-visit-property p { display:flex; align-items:center; gap:.35rem; margin:.5rem 0 0; }
+.public-visit-property-icon { display:grid; place-items:center; min-height:95px; background:var(--accent-soft); color:var(--accent); }
+.public-visit-booking,.visit-form,.visit-admin,.visit-admin-card { display:grid; gap:1rem; min-width:0; }
+.public-visit-booking h2,.public-visit-booking h3 { display:flex; gap:.45rem; align-items:center; margin:0 0 .4rem; font-size:1.08rem; }
+.public-visit-result { display:grid; justify-items:start; gap:.7rem; max-width:36rem; }
+.public-visit-result > svg { color:var(--accent); }
+.public-visit-result :is(h2,p), .visit-summary p { margin:0; }
+.visit-legend,.visit-slots { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
+.visit-legend { font-size:.76rem; color:var(--muted); }
+.visit-legend span::before { content:''; display:inline-block; width:.55rem; height:.55rem; margin-inline-end:.25rem; border-radius:50%; background:var(--line); }
+.visit-legend [data-mark=disponible]::before { background:var(--accent); }
+.visit-legend [data-mark=ocupado]::before { background:var(--danger); }
+.visit-legend [data-mark=pasado] { text-decoration:line-through; }
+.visit-summary { padding:.9rem; border-radius:var(--radius); background:var(--canvas); display:grid; gap:.35rem; overflow-wrap:anywhere; }
+.visit-admin-card { padding:clamp(12px,2vw,22px); }
+.visit-admin-toolbar { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:space-between; align-items:center; }
+.visit-admin-toolbar h2 { margin:0; font-size:1.15rem; }
+.visit-field-grid,.visit-week-editor,.visit-exceptions { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr)); gap:.75rem; }
+.visit-week-editor section,.visit-exceptions article { display:grid; align-content:start; justify-items:start; gap:.5rem; padding:.75rem; border:1px solid var(--line); border-radius:var(--radius); }
+.visit-interval { display:grid; gap:.4rem; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; align-items:end; }
+.visit-admin-dialog { width:min(100% - 24px,42rem); max-height:90dvh; padding:1.1rem; }
+@media(min-width:850px){.public-visit-columns{grid-template-columns:minmax(0, .75fr) minmax(0, 1.15fr);align-items:start;}}
+
+.visit-schedule { gap: 1rem; padding: clamp(.9rem, 2vw, 1.5rem); }
+.visit-schedule-toolbar, .visit-schedule-controls, .visit-schedule-heading {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .65rem;
+}
+.visit-schedule-toolbar { justify-content: space-between; }
+.visit-schedule-heading h2 { margin: 0; font-size: 1.12rem; }
+.visit-schedule-heading > span {
+  display: grid; place-items: center; width: 40px; height: 40px;
+  color: var(--accent); background: var(--accent-soft); border-radius: var(--radius-sm);
+}
+.visit-schedule-views {
+  display: flex; gap: 2px; padding: 3px; background: var(--canvas);
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+}
+.visit-schedule-views .ui-button { min-height: 34px; padding: .35rem .65rem; }
+.visit-schedule-views .ui-button[aria-pressed=true] {
+  background: var(--surface); color: var(--accent); box-shadow: 0 1px 4px rgb(22 49 87 / 14%);
+}
+.visit-schedule-filter-panel {
+  padding: .7rem .9rem .9rem; border: 1px solid var(--line);
+  border-radius: var(--radius); background: var(--canvas);
+}
+.visit-schedule-filter-heading {
+  display: flex; align-items: center; gap: .4rem; min-height: 30px;
+  color: var(--muted); font-size: .82rem; font-weight: 700; margin-bottom: .35rem;
+}
+.visit-schedule-filter-heading .ui-button { min-height: 28px; padding: .2rem .45rem; margin-inline-start: auto; }
+.visit-schedule-filters {
+  display: grid; gap: .65rem; align-items: end;
+  grid-template-columns: minmax(0, 1.45fr) repeat(4, minmax(0, 1fr));
+}
+.visit-schedule-filters[data-list=true] { grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); }
+.visit-schedule-filters .ui-field { min-width: 0; }
+.visit-schedule-filters :is(input, select) { min-width: 0; width: 100%; background: var(--surface); }
+.visit-schedule-search-input { display: block; position: relative; }
+.visit-schedule-search-input svg { position: absolute; inset-inline-start: .7rem; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.visit-schedule-search-input input { padding-inline-start: 2.1rem; }
+@media (max-width: 1120px) {
+  .visit-schedule-filters { grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); }
+}
+@media (max-width: 540px) {
+  .visit-schedule-filters, .visit-schedule-filters[data-list=true] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .visit-schedule-search { grid-column: 1 / -1; }
+  .visit-schedule-views .ui-button { padding-inline: .43rem; }
+}

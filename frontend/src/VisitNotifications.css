@@ -1,0 +1,21 @@
+
+.workspace-header-actions { display:flex; align-items:center; gap:.55rem; flex:none; }
+.visit-notifications { position:relative; }
+.visit-notifications-trigger { position:relative; display:grid; place-items:center; width:38px; height:38px; border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--surface); color:var(--text); cursor:pointer; }
+.visit-notifications-trigger:hover,.visit-notifications-trigger[aria-expanded=true] { color:var(--accent); background:var(--accent-soft); }
+.visit-notifications-trigger span { position:absolute; inset:-5px -5px auto auto; background:var(--accent); color:white; min-width:18px; border-radius:999px; padding:1px 4px; font-size:.66rem; font-weight:700; }
+.visit-notifications-panel { position:absolute; inset-block-start:calc(100% + 12px); inset-inline-end:-45px; z-index:1; width:min(24rem,calc(100vw - 24px)); border:1px solid var(--line); background:var(--surface); border-radius:var(--radius); box-shadow:var(--shadow-md); }
+.visit-notifications-panel header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.2rem; align-items:center; padding:.7rem .85rem; border-bottom:1px solid var(--line); }
+.visit-notifications-panel h2 { margin:0; font-size:1rem; }
+.visit-notifications-panel header .ui-button { min-height:30px; padding:0 .35rem; font-size:.78rem; }
+.visit-notifications-panel ul { list-style:none; padding:0; margin:0; max-height:min(50dvh,24rem); overflow:auto; }
+.visit-notifications-panel li { border-bottom:1px solid var(--line); }
+.visit-notifications-panel li[data-unread=true] { background:var(--accent-soft); }
+.visit-notification-item { display:grid; gap:.25rem; width:100%; text-align:left; padding:.65rem .85rem; overflow-wrap:anywhere; font:inherit; font-size:.85rem; border:0; background:transparent; color:inherit; cursor:pointer; }
+.visit-notification-item:hover,.visit-notification-item:focus-visible { background:var(--canvas); }
+.visit-notification-item:focus-visible { outline-offset:-2px; }
+.visit-notification-meta { display:flex; align-items:center; gap:.45rem; flex-wrap:wrap; }
+.visit-notifications-panel small { color:var(--muted); }
+.visit-notifications-panel p,.visit-notifications-panel > a { display:block; margin:0; padding:.8rem .85rem; }
+.visit-notifications-panel > a { color:var(--accent); font-weight:700; font-size:.85rem; }
+@media(max-width:520px) { .visit-notifications-panel { position:fixed; inset:64px 12px auto; width:auto; } }

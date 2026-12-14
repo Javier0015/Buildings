@@ -1,0 +1,43 @@
+.property-page > .ui-page-header, .property-types { max-width: 1280px; margin-inline: auto; }
+.property-types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 25px); }
+.property-type { --cover: #e8eff9; --drawing: #244d7c; position: relative; display: grid; grid-template-rows: 1fr auto; overflow: hidden; border-radius: var(--radius); transition: border-color var(--duration), box-shadow var(--duration); }
+.property-type:hover, .property-type:focus-within { border-color: #9eb8db; box-shadow: var(--shadow-md); }
+.property-type:has(.ui-button:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.property-type--edificio { --cover: #183456; --drawing: #c0d9f8; }
+.property-type--local { --cover: #e7f0f1; --drawing: #265965; }
+.property-type-cover { position: relative; isolation: isolate; display: grid; place-items: center; height: clamp(156px, 21vw, 255px); background-color: var(--cover); background-image: linear-gradient(to right, #85a8d622 1px, transparent 1px), linear-gradient(to bottom, #85a8d622 1px, transparent 1px); background-size: 24px 24px; background-position: center; color: var(--drawing); }
+.property-type-cover::before { content: ''; position: absolute; inset: clamp(12px, 1.5vw, 22px); border: 1px solid currentColor; opacity: .19; }
+.property-type-cover svg { width: clamp(74px, 9vw, 120px); height: auto; }
+.property-form-icon { display: grid; flex: none; place-items: center; width: 47px; aspect-ratio: 1; border-radius: var(--radius); background: var(--accent-soft); color: var(--accent); }
+.property-type-footer { padding: 12px; border-top: 1px solid var(--line); background: var(--surface); }
+.property-type .ui-button { width: 100%; color: var(--accent); text-align: center; }
+.property-type .ui-button::after { content: ''; position: absolute; z-index: 1; inset: 0; }
+.property-registration { width: min(calc(100% - 24px), 860px); max-height: calc(100dvh - 24px); padding: 0; overflow: hidden; }
+.property-registration[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+body:has(.property-registration[open]) { overflow: hidden; }
+.property-registration-header { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) clamp(13px, 3vw, 24px); border-bottom: 1px solid var(--line); }
+.property-registration-header h2 { margin: 0; font-size: clamp(1.15rem, 2.6vw, 1.45rem); letter-spacing: -.03em; }
+.property-back { margin-left: auto; }
+.property-registration-fields, .property-room-dialog form { display: grid; gap: var(--space-4); }
+.property-registration > form { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.property-registration-fields { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-4) clamp(13px, 3vw, 24px); }
+.property-registration-footer { padding: var(--space-3) clamp(13px, 3vw, 24px); border-top: 1px solid var(--line); background: var(--surface); }
+.property-registration-footer .ui-actions { margin-top: 0; }
+.property-registration-footer .ui-notice { margin-bottom: var(--space-2); }
+.property-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: var(--space-3); }
+.property-fields input[type='range'] { min-height: 36px; padding-inline: 0; accent-color: var(--accent); }
+.property-help { margin: 4px 0 var(--space-3); color: var(--muted); font-size: .83rem; }
+.property-upload input::file-selector-button { margin-right: 7px; border: 0; border-radius: 5px; padding: 3px 7px; background: var(--accent-soft); color: var(--accent); font: inherit; cursor: pointer; }
+.property-upload small { overflow-wrap: anywhere; }
+.property-grid-scroll { overflow: auto; max-height: 340px; padding: 4px; margin-top: 8px; }
+.property-grid { display: grid; gap: 7px; }
+.property-status-legend { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.property-grid button { min-height: 59px; display: grid; justify-items: center; align-content: center; gap: 3px; padding: 5px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); overflow-wrap: anywhere; }
+.property-grid button:hover { border-color: var(--accent); background: var(--canvas); }
+.property-room-dialog { width: min(calc(100% - 32px), 700px); }
+
+@container (max-width: 610px) {
+  .property-types { grid-template-columns: minmax(0, 1fr); }
+  .property-type-cover { height: 148px; }
+}
+.property-page { container-type: inline-size; }
